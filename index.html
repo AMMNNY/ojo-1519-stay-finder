@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trail &amp; Tide — Find a stay</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="stays.js" defer></script>
+  <script src="app.js" defer></script>
+</head><body>
+<header class="container navline"><a class="brand" href="index.html">Trail &amp; Tide</a><button id="saved" class="btn btn-outline-success" aria-pressed="false">Saved stays</button></header>
+<main class="container">
+  <section class="hero row g-0">
+    <div class="col-lg-5 hero-copy"><h1>Find your next getaway.</h1><p>Browse cabins, beach houses, and city stays.</p></div>
+    <div class="col-lg-7"><img class="hero-image" src="images/cabin.jpg" alt="A cabin among the trees"></div>
+  </section>
+  <form id="search" class="search row g-3 align-items-end">
+    <div class="col-md"><label class="form-label" for="destination">Destination</label><input class="form-control" id="destination" placeholder="City or region"></div>
+    <div class="col-md"><label class="form-label" for="arrival">Check-in</label><input class="form-control" id="arrival" type="date"></div>
+    <div class="col-md"><label class="form-label" for="departure">Check-out</label><input class="form-control" id="departure" type="date"></div>
+    <div class="col-md-2"><label class="form-label" for="guests">Guests</label><input class="form-control" id="guests" type="number" value="1" min="1" max="12" required></div>
+    <div class="col-md-auto"><button class="btn btn-success">Find stays</button></div>
+    <div class="col-12" id="search-message" role="status" hidden></div>
+  </form>
+  <div class="listing-heading">
+    <h2>Explore stays</h2>
+    <div class="filters" aria-label="Filter by stay type">
+      <button class="btn btn-outline-success active" data-type="All" aria-pressed="true">All</button>
+      <button class="btn btn-outline-success" data-type="Cabin" aria-pressed="false">Cabins</button>
+      <button class="btn btn-outline-success" data-type="Beach" aria-pressed="false">Beach</button>
+      <button class="btn btn-outline-success" data-type="City" aria-pressed="false">City</button>
+    </div>
+  </div>
+  <p id="summary" role="status"></p>
+  <div id="stays" class="row g-4"></div>
+</main>
+<footer class="container footer">Trail &amp; Tide</footer>
+</body></html>
